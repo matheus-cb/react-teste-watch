@@ -8,6 +8,7 @@ interface TextProps {
   variant: TextVariant;
   children: React.ReactNode;
   style?: StyleProp<TextStyle>;
+  numberOfLines?: number;
 }
 
 const variantStyles: Record<TextVariant, TextStyle> = {
@@ -28,9 +29,9 @@ const variantStyles: Record<TextVariant, TextStyle> = {
   },
 };
 
-export function Text({ variant, children, style }: TextProps) {
+export function Text({ variant, children, style, numberOfLines }: TextProps) {
   return (
-    <RNText style={[variantStyles[variant], style]}>
+    <RNText style={[variantStyles[variant], style]} numberOfLines={numberOfLines}>
       {children}
     </RNText>
   );

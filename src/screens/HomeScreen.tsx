@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react';
-import { View, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import React, { useCallback, useEffect, useRef } from 'react';
+import { View, ScrollView, TouchableOpacity, Animated, StyleSheet } from 'react-native';
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { TabParamList } from '../navigation/TabNavigator';
 import { useShelves } from '../hooks/useShelves';
@@ -9,6 +9,8 @@ import { HomeTemplate } from '../templates/HomeTemplate';
 import { Text, Skeleton } from '../design-system/components/atoms';
 import { colors, spacing, radius } from '../design-system/tokens';
 import { Shelf, ShelfItem, ShelfLayout, SportPage } from '../sdui/types';
+
+const DURATION_SLOW = 500;
 
 type HomeScreenRoute = RouteProp<TabParamList, 'Football'>;
 
@@ -29,6 +31,18 @@ export function HomeScreen() {
   const route = useRoute<HomeScreenRoute>();
   const page = route.params.page as SportPage;
   const { data, isLoading, isError, refetch, isFetching } = useShelves(page);
+  const fadeAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (data && data.length > 0) {
+      fadeAnim.setValue(0);
+      Animated.timing(fadeAnim, {
+        toValue: 1,
+        duration: DURATION_SLOW,
+        useNativeDriver: true,
+      }).start();
+    }
+  }, [data, fadeAnim]);
 
   const renderShelf = useCallback((shelf: Shelf): React.ReactNode => {
     if (shelf.items.length === 0) {
@@ -79,12 +93,14 @@ export function HomeScreen() {
   }
 
   return (
-    <HomeTemplate
-      shelves={validShelves}
-      renderShelf={renderShelf}
-      onRefresh={refetch}
-      refreshing={isFetching && !isLoading}
-    />
+    <Animated.View style={[styles.fadeContainer, { opacity: fadeAnim }]}>
+      <HomeTemplate
+        shelves={validShelves}
+        renderShelf={renderShelf}
+        onRefresh={refetch}
+        refreshing={isFetching && !isLoading}
+      />
+    </Animated.View>
   );
 }
 
@@ -92,6 +108,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.neutral.bg,
+  },
+  fadeContainer: {
+    flex: 1,
   },
   loadingContent: {
     padding: spacing.md,

@@ -2,6 +2,8 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { HomeScreen } from '../screens/HomeScreen';
 
+export type TabName = 'Football' | 'NBA' | 'F1';
+
 export type TabParamList = {
   Football: { page: 1 };
   NBA: { page: 2 };
@@ -12,7 +14,12 @@ const Tab = createBottomTabNavigator<TabParamList>();
 
 export function TabNavigator() {
   return (
-    <Tab.Navigator>
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarStyle: { display: 'none' },
+      }}
+    >
       <Tab.Screen
         name="Football"
         component={HomeScreen}

@@ -3,27 +3,62 @@ import {
   View,
   ScrollView,
   Dimensions,
-  StyleSheet,
+  Animated,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  StyleSheet,
 } from 'react-native';
 import { Shelf, ShelfItem } from '../../sdui/types';
-import { Text } from '../../design-system/components/atoms';
 import { colors, spacing } from '../../design-system/tokens';
+
+const DURATION_NORMAL = 300;
 
 interface ShelfContainerProps {
   shelf: Shelf;
   renderItem: (item: ShelfItem) => React.ReactNode;
 }
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+const BANNER_HEIGHT = SCREEN_HEIGHT * 0.55;
+
+function PaginationDots({ count, currentIndex }: { count: number; currentIndex: number }) {
+  const dotOpacities = useRef(
+    Array.from({ length: count }, (_, i) => new Animated.Value(i === 0 ? 1 : 0.4))
+  ).current;
+
+  useEffect(() => {
+    dotOpacities.forEach((opacity, i) => {
+      Animated.timing(opacity, {
+        toValue: i === currentIndex ? 1 : 0.4,
+        duration: DURATION_NORMAL,
+        useNativeDriver: true,
+      }).start();
+    });
+  }, [currentIndex, dotOpacities]);
+
+  return (
+    <View style={styles.dotsContainer}>
+      {dotOpacities.map((opacity, index) => (
+        <Animated.View
+          key={index}
+          style={[
+            styles.dot,
+            {
+              backgroundColor: colors.brand.accent,
+              opacity,
+            },
+          ]}
+        />
+      ))}
+    </View>
+  );
+}
 
 export function BannerShelf({ shelf, renderItem }: ShelfContainerProps) {
   const scrollRef = useRef<ScrollView>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const itemCount = shelf.items.length;
 
-  // Auto-scroll every 4 seconds
   useEffect(() => {
     if (itemCount <= 1) return;
     const interval = setInterval(() => {
@@ -32,11 +67,10 @@ export function BannerShelf({ shelf, renderItem }: ShelfContainerProps) {
         scrollRef.current?.scrollTo({ x: next * SCREEN_WIDTH, animated: true });
         return next;
       });
-    }, 4000);
+    }, 5000);
     return () => clearInterval(interval);
   }, [itemCount]);
 
-  // Handle manual scroll
   const handleScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const offsetX = event.nativeEvent.contentOffset.x;
@@ -48,15 +82,13 @@ export function BannerShelf({ shelf, renderItem }: ShelfContainerProps) {
 
   return (
     <View style={styles.container}>
-      <Text variant="heading-lg" style={styles.title}>
-        {shelf.title}
-      </Text>
       <ScrollView
         ref={scrollRef}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
         onMomentumScrollEnd={handleScroll}
+        style={styles.scrollView}
       >
         {shelf.items.map((item) => (
           <View key={item.id} style={styles.slide}>
@@ -64,42 +96,33 @@ export function BannerShelf({ shelf, renderItem }: ShelfContainerProps) {
           </View>
         ))}
       </ScrollView>
-      {/* Pagination dots */}
       {itemCount > 1 && (
-        <View style={styles.dotsContainer}>
-          {shelf.items.map((item, index) => (
-            <View
-              key={item.id}
-              style={[
-                styles.dot,
-                {
-                  backgroundColor:
-                    index === currentIndex
-                      ? colors.brand.accent
-                      : colors.neutral.surface,
-                },
-              ]}
-            />
-          ))}
-        </View>
+        <PaginationDots count={itemCount} currentIndex={currentIndex} />
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { backgroundColor: colors.neutral.bg },
-  title: { padding: spacing.md },
-  slide: { width: SCREEN_WIDTH },
+  container: {
+    backgroundColor: colors.neutral.bg,
+  },
+  scrollView: {
+    height: BANNER_HEIGHT,
+  },
+  slide: {
+    width: SCREEN_WIDTH,
+    height: BANNER_HEIGHT,
+  },
   dotsContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingVertical: spacing.sm,
+    marginVertical: spacing.sm,
+    gap: spacing.xs,
   },
   dot: {
-    width: spacing.sm,
-    height: spacing.sm,
-    borderRadius: spacing.xs,
-    marginHorizontal: spacing.xs / 2,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
 });

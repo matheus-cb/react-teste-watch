@@ -36,8 +36,6 @@ export function Image({ source, width, height, borderRadius = 0, style }: ImageA
         style,
       ]}
       contentFit="cover"
-      onLoad={() => console.log('[Image] carregou:', source)}
-      onError={() => console.log('[Image] falhou:', source)}
     />
   );
 }

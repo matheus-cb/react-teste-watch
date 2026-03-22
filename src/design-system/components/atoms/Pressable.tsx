@@ -8,7 +8,12 @@ interface PressableProps {
 
 export function Pressable({ onPress, children }: PressableProps) {
   return (
-    <TouchableOpacity activeOpacity={0.7} onPress={onPress}>
+    <TouchableOpacity
+      activeOpacity={0.7}
+      delayPressIn={0}
+      delayPressOut={100}
+      onPress={onPress}
+    >
       {children}
     </TouchableOpacity>
   );

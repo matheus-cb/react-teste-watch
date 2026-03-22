@@ -1,6 +1,6 @@
 export const colors = {
   brand: { primary: '#1A3C5C', accent: '#E63946' },
-  neutral: { bg: '#0D1117', surface: '#161B22' },
+  neutral: { bg: '#000000', surface: '#0D1117' },
   text: { primary: '#FFFFFF', secondary: '#8B949E' },
 };
 

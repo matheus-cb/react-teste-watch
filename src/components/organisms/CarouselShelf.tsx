@@ -12,14 +12,16 @@ interface ShelfContainerProps {
 export function CarouselShelf({ shelf, renderItem }: ShelfContainerProps) {
   return (
     <View style={styles.container}>
-      <Text variant="heading-lg" style={styles.title}>
-        {shelf.title}
-      </Text>
-      {shelf.subtitle ? (
-        <Text variant="caption" style={styles.subtitle}>
-          {shelf.subtitle}
+      <View style={styles.titleWrapper}>
+        <Text variant="heading-lg" style={styles.title}>
+          {shelf.title}
         </Text>
-      ) : null}
+        {shelf.subtitle ? (
+          <Text variant="caption" style={styles.subtitle}>
+            {shelf.subtitle}
+          </Text>
+        ) : null}
+      </View>
       <FlatList
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -38,12 +40,16 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.bg,
     paddingBottom: spacing.md,
   },
-  title: {
+  titleWrapper: {
     paddingHorizontal: spacing.md,
-    paddingTop: spacing.md,
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.sm,
+  },
+  title: {
+    textTransform: 'uppercase',
+    letterSpacing: 1.5,
   },
   subtitle: {
-    paddingHorizontal: spacing.md,
     color: colors.text.secondary,
   },
   listContent: {

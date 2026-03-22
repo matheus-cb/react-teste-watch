@@ -1,19 +1,33 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
-import { Text, Image, Pressable } from '../../design-system/components/atoms';
+import { Text, Image } from '../../design-system/components/atoms';
 import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.bannerContainer}>
-      <Image source={item.image_url} width={300} height={200} />
-      <Text variant="heading-lg" style={styles.centeredText}>{item.title}</Text>
-      <Pressable>
-        <View style={styles.bannerButton}>
-          <Text variant="body-md" style={styles.buttonText}>{item.subtitle}</Text>
-        </View>
-      </Pressable>
+      <Image
+        source={item.image_url}
+        width="100%"
+        height="100%"
+        style={styles.bannerImage}
+      />
+      <LinearGradient
+        colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.5)', 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0.97)']}
+        locations={[0, 0.3, 0.65, 1]}
+        style={styles.bannerGradient}
+      />
+      <View style={styles.bannerOverlay}>
+        <Text variant="heading-lg" style={styles.bannerTitle}>
+          {item.title}
+        </Text>
+        <TouchableOpacity style={styles.bannerButton}>
+          <Text variant="body-md" style={styles.buttonText}>{'▶'}</Text>
+          <Text variant="body-md" style={styles.buttonText}>Ver perfil</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -27,7 +41,14 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
         height={80}
         style={styles.circularImageLarge}
       />
-      <Text variant="body-md" style={styles.carouselTitle}>{item.title}</Text>
+      <Text variant="caption" style={styles.carouselTitle} numberOfLines={2}>
+        {item.title}
+      </Text>
+      {item.subtitle ? (
+        <Text variant="caption" style={styles.carouselSubtitle}>
+          {item.subtitle}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -37,13 +58,13 @@ function ListContent({ item }: Pick<CardProps, 'item'>) {
     <View style={styles.listContainer}>
       <Image
         source={item.image_url}
-        width={40}
-        height={40}
+        width={44}
+        height={44}
         style={styles.circularImageSmall}
       />
       <View style={styles.listInfo}>
-        <Text variant="body-md">{item.title}</Text>
-        <Text variant="caption" style={styles.secondaryText}>{item.subtitle}</Text>
+        <Text variant="body-md" style={styles.listTitle}>{item.title}</Text>
+        <Text variant="caption" style={styles.listSubtitle}>{item.subtitle}</Text>
       </View>
     </View>
   );
@@ -62,54 +83,81 @@ export function TeamCard({ item, variant }: CardProps) {
 
 const styles = StyleSheet.create({
   bannerContainer: {
-    backgroundColor: colors.neutral.surface,
-    borderRadius: radius.md,
-    overflow: 'hidden',
-    padding: spacing.sm,
+    flex: 1,
+    width: '100%',
+    height: '100%',
   },
-  centeredText: {
-    textAlign: 'center',
-    marginTop: spacing.sm,
+  bannerImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  bannerGradient: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: '65%',
+  },
+  bannerOverlay: {
+    position: 'absolute',
+    bottom: spacing.md,
+    left: spacing.md,
+    right: spacing.md,
+  },
+  bannerTitle: {
+    fontSize: 22,
   },
   bannerButton: {
-    backgroundColor: colors.brand.primary,
-    borderRadius: radius.md,
-    padding: spacing.sm,
+    flexDirection: 'row',
     alignItems: 'center',
+    alignSelf: 'flex-start',
+    backgroundColor: colors.brand.primary,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.md,
     marginTop: spacing.sm,
+    gap: spacing.xs,
   },
   buttonText: {
     color: colors.text.primary,
   },
   carouselContainer: {
-    width: 120,
-    backgroundColor: colors.neutral.surface,
-    borderRadius: radius.md,
-    padding: spacing.sm,
+    width: 100,
     alignItems: 'center',
+    marginRight: spacing.sm,
   },
   circularImageLarge: {
     borderRadius: 40,
+    backgroundColor: colors.neutral.surface,
   },
   carouselTitle: {
-    marginTop: spacing.sm,
+    textAlign: 'center',
+    marginTop: spacing.xs,
+  },
+  carouselSubtitle: {
+    color: colors.text.secondary,
     textAlign: 'center',
   },
   listContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.neutral.surface,
-    borderRadius: radius.sm,
-    padding: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
   },
   circularImageSmall: {
-    borderRadius: 20,
+    borderRadius: 22,
   },
   listInfo: {
     flex: 1,
     paddingLeft: spacing.sm,
   },
-  secondaryText: {
+  listTitle: {
+    fontWeight: '700',
+  },
+  listSubtitle: {
     color: colors.text.secondary,
   },
 });
