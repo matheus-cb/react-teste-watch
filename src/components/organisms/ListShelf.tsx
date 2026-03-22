@@ -1,0 +1,55 @@
+import React from 'react';
+import { View, FlatList, StyleSheet } from 'react-native';
+import { Shelf, ShelfItem } from '../../sdui/types';
+import { Text } from '../../design-system/components/atoms';
+import { colors, spacing } from '../../design-system/tokens';
+
+interface ShelfContainerProps {
+  shelf: Shelf;
+  renderItem: (item: ShelfItem) => React.ReactNode;
+}
+
+export function ListShelf({ shelf, renderItem }: ShelfContainerProps) {
+  return (
+    <View style={styles.container}>
+      <Text variant="heading-lg" style={styles.title}>
+        {shelf.title}
+      </Text>
+      {shelf.subtitle ? (
+        <Text variant="caption" style={styles.subtitle}>
+          {shelf.subtitle}
+        </Text>
+      ) : null}
+      <FlatList
+        scrollEnabled={false}
+        data={shelf.items}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => <>{renderItem(item)}</>}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        contentContainerStyle={styles.listContent}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: colors.neutral.bg,
+    paddingBottom: spacing.md,
+  },
+  title: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.md,
+  },
+  subtitle: {
+    paddingHorizontal: spacing.md,
+    color: colors.text.secondary,
+  },
+  separator: {
+    height: 1,
+    backgroundColor: colors.neutral.surface,
+  },
+  listContent: {
+    paddingHorizontal: spacing.md,
+  },
+});
