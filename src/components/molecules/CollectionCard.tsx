@@ -3,7 +3,7 @@ import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
 import { Text, Image } from '../../design-system/components/atoms';
-import { colors, spacing, radius } from '../../design-system/tokens';
+import { colors, spacing, radius, typography } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
   return (
@@ -63,15 +63,27 @@ function ListContent({ item }: Pick<CardProps, 'item'>) {
   );
 }
 
-export function CollectionCard({ item, variant }: CardProps) {
-  switch (variant) {
-    case 'banner':
-      return <BannerContent item={item} />;
-    case 'carousel':
-      return <CarouselContent item={item} />;
-    case 'list':
-      return <ListContent item={item} />;
-  }
+export function CollectionCard({ item, variant, onLongPress }: CardProps) {
+  const content = (() => {
+    switch (variant) {
+      case 'banner':
+        return <BannerContent item={item} />;
+      case 'carousel':
+        return <CarouselContent item={item} />;
+      case 'list':
+        return <ListContent item={item} />;
+    }
+  })();
+
+  return (
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onLongPress={onLongPress}
+      style={variant === 'banner' ? { flex: 1 } : undefined}
+    >
+      {content}
+    </TouchableOpacity>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -101,7 +113,7 @@ const styles = StyleSheet.create({
     right: spacing.md,
   },
   bannerTitle: {
-    fontSize: 22,
+    ...typography.heading.xl,
   },
   bannerButton: {
     flexDirection: 'row',

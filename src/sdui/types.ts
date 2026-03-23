@@ -33,6 +33,7 @@ export interface Shelf {
 export interface CardProps {
   item: ShelfItem;
   variant: CardVariant;
+  onLongPress?: () => void;
 }
 
 // Retorno do registry — null indica layout desconhecido

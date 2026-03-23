@@ -3,7 +3,11 @@ import { View, ScrollView, TouchableOpacity, Animated, StyleSheet } from 'react-
 import { useRoute, RouteProp } from '@react-navigation/native';
 import { TabParamList } from '../navigation/TabNavigator';
 import { useShelves } from '../hooks/useShelves';
+// TODO: AI Feature — reativar quando cota Gemini estiver disponível
+// import { useCuriosity } from '../hooks/useCuriosity';
 import { resolveComponent } from '../sdui/registry';
+// TODO: AI Feature — reativar quando cota Gemini estiver disponível
+// import { CuriositySheet } from '../components/ai/CuriositySheet';
 import { BannerShelf, CarouselShelf, ListShelf, EmptyShelf } from '../components/organisms';
 import { HomeTemplate } from '../templates/HomeTemplate';
 import { Text, Skeleton } from '../design-system/components/atoms';
@@ -31,6 +35,8 @@ export function HomeScreen() {
   const route = useRoute<HomeScreenRoute>();
   const page = route.params.page as SportPage;
   const { data, isLoading, isError, refetch, isFetching } = useShelves(page);
+  // TODO: AI Feature — reativar quando cota Gemini estiver disponível
+  // const { selectedItem, open: openCuriosity, close: closeCuriosity } = useCuriosity();
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -55,7 +61,15 @@ export function HomeScreen() {
       const resolved = resolveComponent(shelf.layout, item.domain);
       if (!resolved) return null;
       const { Component, variant } = resolved;
-      return <Component key={item.id} item={item} variant={variant} />;
+      // TODO: AI Feature — reativar quando cota Gemini estiver disponível
+      // onLongPress={() => openCuriosity(item)}
+      return (
+        <Component
+          key={item.id}
+          item={item}
+          variant={variant}
+        />
+      );
     };
 
     return <Container shelf={shelf} renderItem={renderItem} />;
@@ -100,6 +114,8 @@ export function HomeScreen() {
         onRefresh={refetch}
         refreshing={isFetching && !isLoading}
       />
+      {/* TODO: AI Feature — reativar quando cota Gemini estiver disponível */}
+      {/* <CuriositySheet item={selectedItem} onClose={closeCuriosity} /> */}
     </Animated.View>
   );
 }

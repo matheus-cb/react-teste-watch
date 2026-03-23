@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { View, Modal, TouchableOpacity, TouchableWithoutFeedback, Animated, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, Icon } from '../../design-system/components/atoms';
+import { AwdioModal } from '../ai/AwdioModal';
 import { colors, spacing } from '../../design-system/tokens';
 
 const DURATION_NORMAL = 350;
-const DURATION_SLOW = 500;
 const DRAWER_WIDTH = 280;
 
 type TabName = 'Football' | 'NBA' | 'F1';
@@ -24,6 +24,7 @@ const TABS: { name: TabName; emoji: string; label: string }[] = [
 ];
 
 export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportDrawerProps) {
+  const [awdioVisible, setAwdioVisible] = useState(false);
   const insets = useSafeAreaInsets();
   const overlayOpacity = useRef(new Animated.Value(0)).current;
   const drawerTranslateX = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
@@ -64,6 +65,7 @@ export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportD
   };
 
   return (
+    <>
     <Modal visible={visible} animationType="none" transparent>
       <TouchableWithoutFeedback onPress={onClose}>
         <Animated.View style={[styles.overlay, { opacity: overlayOpacity }]}>
@@ -102,11 +104,25 @@ export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportD
                   </TouchableOpacity>
                 );
               })}
+              <View style={styles.awdioDivider} />
+              <TouchableOpacity
+                style={styles.awdioButton}
+                onPress={() => setAwdioVisible(true)}
+              >
+                <Text variant="body-md" style={styles.awdioText}>
+                  {'\uD83C\uDFA7'}  Ouvir no Awdio
+                </Text>
+              </TouchableOpacity>
             </Animated.View>
           </TouchableWithoutFeedback>
         </Animated.View>
       </TouchableWithoutFeedback>
     </Modal>
+    <AwdioModal
+      visible={awdioVisible}
+      onClose={() => setAwdioVisible(false)}
+    />
+    </>
   );
 }
 
@@ -160,5 +176,18 @@ const styles = StyleSheet.create({
   },
   tabTextInactive: {
     color: colors.text.primary,
+  },
+  awdioDivider: {
+    height: 1,
+    backgroundColor: colors.neutral.bg,
+    marginVertical: spacing.md,
+    marginHorizontal: spacing.lg,
+  },
+  awdioButton: {
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+  },
+  awdioText: {
+    color: colors.text.secondary,
   },
 });
