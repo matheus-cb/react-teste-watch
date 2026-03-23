@@ -37,6 +37,9 @@ yarn-error.*
 # claude
 .claude/
 
+# testing
+coverage/
+
 # typescript
 *.tsbuildinfo
 
