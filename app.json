@@ -15,6 +15,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.watchbrasil.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -29,6 +30,12 @@
     "plugins": [
       "expo-image",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c1a0b608-be38-4616-be57-f64b5d2e7e6c"
+      }
+    },
+    "owner": "matheuscb"
   }
 }
