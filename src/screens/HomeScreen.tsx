@@ -13,6 +13,7 @@ import { HomeTemplate } from '../templates/HomeTemplate';
 import { Text, Skeleton } from '../design-system/components/atoms';
 import { colors, spacing, radius, layout } from '../design-system/tokens';
 import { Shelf, ShelfItem, ShelfLayout, SportPage } from '../sdui/types';
+import { useToastContext } from '../design-system/theme/ToastProvider';
 
 const DURATION_SLOW = 500;
 
@@ -37,6 +38,7 @@ export function HomeScreen() {
   const { data, isLoading, isError, refetch, isFetching } = useShelves(page);
   // TODO: AI Feature — reativar quando cota Gemini estiver disponível
   // const { selectedItem, open: openCuriosity, close: closeCuriosity } = useCuriosity();
+  const { showError } = useToastContext();
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -49,6 +51,12 @@ export function HomeScreen() {
       }).start();
     }
   }, [data, fadeAnim]);
+
+  useEffect(() => {
+    if (isError) {
+      showError('Não foi possível carregar o conteúdo. Tente novamente.');
+    }
+  }, [isError, showError]);
 
   const renderShelf = useCallback((shelf: Shelf): React.ReactNode => {
     if (shelf.items.length === 0) {

@@ -11,6 +11,7 @@ import {
 } from '@expo-google-fonts/oswald';
 import * as SplashScreen from 'expo-splash-screen';
 import { DrawerNavigator } from './src/navigation/DrawerNavigator';
+import { ToastProvider } from './src/design-system/theme/ToastProvider';
 import { colors } from './src/design-system/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -36,9 +37,11 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ExpoStatusBar style="light" backgroundColor={colors.neutral.bg} translucent={false} />
-      <View style={styles.container}>
-        <DrawerNavigator />
-      </View>
+      <ToastProvider>
+        <View style={styles.container}>
+          <DrawerNavigator />
+        </View>
+      </ToastProvider>
     </QueryClientProvider>
   );
 }
