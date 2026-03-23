@@ -129,18 +129,25 @@ npx expo run:android    # Emulador Android
 ### Build de distribuição
 
 ```bash
-# Gerar APK de preview (Android)
+# APK de produção (dados reais da API)
 eas build --platform android --profile preview
 
-# Gerar bundle de produção (Play Store)
+# APK de desenvolvimento (mock ativo — todas as 12 combinações)
+eas build --platform android --profile mock
+
+# Bundle para Play Store
 eas build --platform android --profile production
 ```
 
 ### Download do APK
 
-| Plataforma | Link | Versão |
-|---|---|---|
-| Android | [Download APK](https://expo.dev/accounts/matheuscb/projects/watch-brasil/builds/1b3ff284-0ee1-44bf-8894-20d84e7e19c7) | 1.0.0 |
+| Plataforma | Versão | Perfil | Link |
+|---|---|---|---|
+| Android | 1.0.0 | Produção (dados reais) | [Download APK](https://expo.dev/accounts/matheuscb/projects/watch-brasil/builds/1b3ff284-0ee1-44bf-8894-20d84e7e19c7) |
+| Android | 1.0.0 | Desenvolvimento (mock) | [Download APK](https://expo.dev/accounts/matheuscb/projects/watch-brasil/builds/859f453a-d8e0-4740-aeb3-57bddfacf3dc) |
+
+> **Produção:** conecta na API real (Futebol, NBA, F1)
+> **Desenvolvimento:** ativa a aba "Mock" com todas as 12 combinações de componentes para visualização completa
 
 > Instalar no Android:
 > 1. Baixar o APK no celular

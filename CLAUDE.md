@@ -538,14 +538,21 @@ TabNavigator (page=1 Futebol | page=2 NBA | page=3 F1)
 
 ### EAS Build (Expo Application Services)
 - Arquivo de configuração: `eas.json`
-- Perfil `preview`: gera APK instalável diretamente
+- Perfil `preview`: gera APK com dados reais da API
+- Perfil `mock`: gera APK com mock ativo (todas as 12 combinações)
 - Perfil `production`: gera AAB para Play Store
 - Dashboard de builds: https://expo.dev
 
 ### Comandos
 ```bash
-eas build --platform android --profile preview    # APK
-eas build --platform android --profile production # Play Store
+# APK de produção (dados reais da API)
+eas build --platform android --profile preview
+
+# APK de desenvolvimento (mock ativo — todas as 12 combinações)
+eas build --platform android --profile mock
+
+# Bundle para Play Store
+eas build --platform android --profile production
 ```
 
 ---
