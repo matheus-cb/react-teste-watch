@@ -126,6 +126,27 @@ npx expo start          # Expo Go via QR Code
 npx expo run:android    # Emulador Android
 ```
 
+### Build de distribuição
+
+```bash
+# Gerar APK de preview (Android)
+eas build --platform android --profile preview
+
+# Gerar bundle de produção (Play Store)
+eas build --platform android --profile production
+```
+
+### Download do APK
+
+| Plataforma | Link | Versão |
+|---|---|---|
+| Android | [Download APK](https://expo.dev/accounts/matheuscb/projects/watch-brasil/builds/1b3ff284-0ee1-44bf-8894-20d84e7e19c7) | 1.0.0 |
+
+> Instalar no Android:
+> 1. Baixar o APK no celular
+> 2. Ativar "Instalar de fontes desconhecidas" nas configurações
+> 3. Abrir o arquivo APK
+
 ---
 
 ## Ambiente Claude Code

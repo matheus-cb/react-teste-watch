@@ -534,6 +534,22 @@ TabNavigator (page=1 Futebol | page=2 NBA | page=3 F1)
 
 ---
 
+## DISTRIBUIÇÃO
+
+### EAS Build (Expo Application Services)
+- Arquivo de configuração: `eas.json`
+- Perfil `preview`: gera APK instalável diretamente
+- Perfil `production`: gera AAB para Play Store
+- Dashboard de builds: https://expo.dev
+
+### Comandos
+```bash
+eas build --platform android --profile preview    # APK
+eas build --platform android --profile production # Play Store
+```
+
+---
+
 ## COMUNICAÇÃO ENTRE AGENTS
 
 Quando um agent precisar de algo de outro:
