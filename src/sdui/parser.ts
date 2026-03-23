@@ -1,21 +1,34 @@
 import { Shelf, ShelfItem, ShelfLayout, ItemDomain } from './types';
 
 const VALID_LAYOUTS: ReadonlySet<string> = new Set<string>(['Banner', 'Carousel', 'List']);
+const VALID_DOMAINS: ReadonlySet<string> = new Set<string>(['News', 'Content', 'Collection', 'Team']);
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function parseShelfItem(raw: unknown): ShelfItem | null {
+function parseDomain(value: unknown): ItemDomain {
+  if (typeof value === 'string' && VALID_DOMAINS.has(value)) {
+    return value as ItemDomain;
+  }
+  return 'Content';
+}
+
+function parseId(value: unknown, index: number): number {
+  if (typeof value === 'number' && !isNaN(value)) return value;
+  return Date.now() + index + Math.floor(Math.random() * 100000);
+}
+
+function parseShelfItem(raw: unknown, index: number): ShelfItem | null {
   if (!isRecord(raw)) {
     return null;
   }
 
-  const id = typeof raw.id === 'number' ? raw.id : 0;
+  const id = parseId(raw.id, index);
   const title = typeof raw.title === 'string' ? raw.title : '';
   const subtitle = typeof raw.subtitle === 'string' ? raw.subtitle : '';
   const imageUrl = typeof raw.image_url === 'string' ? raw.image_url : '';
-  const domain = typeof raw.domain === 'string' ? (raw.domain as ItemDomain) : ('Unknown' as ItemDomain);
+  const domain = parseDomain(raw.domain);
 
   return {
     id,
@@ -46,8 +59,8 @@ function parseShelf(raw: unknown): Shelf | null {
   const rawItems = Array.isArray(raw.items) ? raw.items : [];
   const items: ShelfItem[] = [];
 
-  for (const rawItem of rawItems) {
-    const parsed = parseShelfItem(rawItem);
+  for (let i = 0; i < rawItems.length; i++) {
+    const parsed = parseShelfItem(rawItems[i], i);
     if (parsed !== null) {
       items.push(parsed);
     }

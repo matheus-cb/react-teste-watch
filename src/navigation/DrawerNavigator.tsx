@@ -11,12 +11,12 @@ const WatchBrasilTheme = {
   ...DarkTheme,
   colors: {
     ...DarkTheme.colors,
-    background: '#000000',
-    card: '#0C0C0C',
-    border: '#0C0C0C',
-    primary: '#0049C8',
-    text: '#FAFAFA',
-    notification: '#C5023C',
+    background: colors.neutral.bg,
+    card: colors.neutral.surface,
+    border: colors.neutral.surface,
+    primary: colors.brand.primary,
+    text: colors.text.primary,
+    notification: colors.brand.accent,
   },
 };
 

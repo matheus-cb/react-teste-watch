@@ -3,7 +3,7 @@ import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
 import { Text, Image, Icon, MoreButton } from '../../design-system/components/atoms';
-import { colors, spacing, radius } from '../../design-system/tokens';
+import { colors, spacing, radius, button } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
   return (
@@ -140,9 +140,9 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     backgroundColor: colors.brand.primary,
     borderRadius: radius.md,
-    paddingVertical: 6,
-    paddingHorizontal: 32,
-    height: 46,
+    paddingVertical: button.paddingVertical,
+    paddingHorizontal: button.paddingHorizontal,
+    height: button.height,
     justifyContent: 'center',
     gap: spacing.xs,
     marginTop: spacing.sm,
@@ -154,7 +154,6 @@ const styles = StyleSheet.create({
     width: 253,
     borderRadius: radius.md,
     overflow: 'hidden',
-    marginRight: spacing.sm,
     backgroundColor: colors.neutral.surface,
   },
   carouselImage: {
