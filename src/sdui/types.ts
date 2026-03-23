@@ -43,4 +43,4 @@ export type ResolvedComponent = {
 } | null;
 
 // Navegação por esporte
-export type SportPage = 1 | 2 | 3;
+export type SportPage = 1 | 2 | 3 | 4;

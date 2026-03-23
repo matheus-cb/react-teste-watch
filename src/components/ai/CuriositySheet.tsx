@@ -3,7 +3,7 @@ import { Modal, View, TouchableWithoutFeedback, Animated, StyleSheet } from 'rea
 import { ShelfItem } from '../../sdui/types';
 import { aiService, CuriosityResult } from '../../services/ai';
 import { Text, Skeleton } from '../../design-system/components/atoms';
-import { colors, spacing, radius, typography } from '../../design-system/tokens';
+import { colors, spacing, radius, typography, layout } from '../../design-system/tokens';
 
 interface CuriositySheetProps {
   item: ShelfItem | null;
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.neutral.surface,
     borderTopLeftRadius: radius.lg,
     borderTopRightRadius: radius.lg,
-    padding: spacing.lg,
+    padding: layout.screenPadding,
   },
   handle: {
     width: 40,

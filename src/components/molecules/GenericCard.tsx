@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { CardProps } from '../../sdui/types';
-import { Text, Image } from '../../design-system/components/atoms';
+import { Text, Image, MoreButton } from '../../design-system/components/atoms';
 import { colors, spacing, radius } from '../../design-system/tokens';
 
 export function GenericCard({ item, onLongPress }: CardProps) {
@@ -9,7 +9,10 @@ export function GenericCard({ item, onLongPress }: CardProps) {
     <TouchableOpacity activeOpacity={0.8} onLongPress={onLongPress}>
       <View style={styles.container}>
         <Image source={item.image_url} width={300} height={120} />
-        <Text variant="body-md" style={styles.title}>{item.title}</Text>
+        <View style={styles.footer}>
+          <Text variant="body-md" style={styles.title}>{item.title}</Text>
+          <MoreButton />
+        </View>
       </View>
     </TouchableOpacity>
   );
@@ -22,7 +25,11 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
     overflow: 'hidden',
   },
-  title: {
-    marginTop: spacing.sm,
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: spacing.sm,
   },
+  title: {},
 });

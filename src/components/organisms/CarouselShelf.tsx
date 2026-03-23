@@ -2,7 +2,7 @@ import React from 'react';
 import { View, FlatList, StyleSheet } from 'react-native';
 import { Shelf, ShelfItem } from '../../sdui/types';
 import { Text } from '../../design-system/components/atoms';
-import { colors, spacing } from '../../design-system/tokens';
+import { colors, spacing, layout } from '../../design-system/tokens';
 
 interface ShelfContainerProps {
   shelf: Shelf;
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.md,
   },
   titleWrapper: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: layout.screenPadding,
     paddingTop: spacing.lg,
     paddingBottom: spacing.sm,
   },
@@ -51,9 +51,10 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     color: colors.text.secondary,
+    marginTop: spacing.sm,
   },
   listContent: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: layout.screenPadding,
   },
   itemSeparator: {
     width: spacing.sm,

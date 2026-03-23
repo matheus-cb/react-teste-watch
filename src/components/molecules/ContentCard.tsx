@@ -2,12 +2,10 @@ import React from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
-import { Text, Image, Badge, Icon } from '../../design-system/components/atoms';
+import { Text, Image, Badge, Icon, MoreButton } from '../../design-system/components/atoms';
 import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
-  const isLive = item.subtitle?.toLowerCase().includes('live') ?? false;
-
   return (
     <View style={styles.bannerContainer}>
       <Image
@@ -22,7 +20,6 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
         style={styles.bannerGradient}
       />
       <View style={styles.bannerOverlay}>
-        {isLive && <Badge label="LIVE NOW" variant="live" />}
         <Text variant="heading-xl" style={styles.bannerTitle}>
           {item.title}
         </Text>
@@ -38,10 +35,26 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
 function CarouselContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.carouselContainer}>
-      <Image source={item.image_url} width={160} height={150} />
+      <Image
+        source={item.image_url}
+        width={200}
+        height={130}
+        contentFit="cover"
+        style={styles.carouselImage}
+      />
+      <View style={styles.carouselBadge}>
+        <Badge label="LIVE NOW" variant="live" />
+      </View>
       <View style={styles.carouselInfo}>
-        <Text variant="body-bold">{item.title}</Text>
-        <Text variant="caption" style={styles.secondaryText}>{item.subtitle}</Text>
+        <View style={styles.carouselRow}>
+          <View style={styles.carouselText}>
+            <Text variant="body-bold" numberOfLines={1}>{item.title}</Text>
+            <Text variant="caption" style={styles.secondaryText} numberOfLines={1}>
+              {item.subtitle}
+            </Text>
+          </View>
+          <MoreButton />
+        </View>
       </View>
     </View>
   );
@@ -50,11 +63,12 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
 function ListContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.listContainer}>
-      <Image source={item.image_url} width={80} height={60} borderRadius={radius.sm} />
+      <Image source={item.image_url} width={151} height={85} borderRadius={radius.md} contentFit="cover" />
       <View style={styles.listInfo}>
         <Text variant="body-bold">{item.title}</Text>
         <Text variant="caption" style={styles.secondaryText}>{item.subtitle}</Text>
       </View>
+      <MoreButton />
     </View>
   );
 }
@@ -134,27 +148,48 @@ const styles = StyleSheet.create({
     color: colors.text.primary,
   },
   carouselContainer: {
-    width: 160,
-    backgroundColor: colors.neutral.surface,
+    width: 200,
     borderRadius: radius.md,
     overflow: 'hidden',
+    marginRight: spacing.sm,
+    backgroundColor: colors.neutral.surface,
+  },
+  carouselImage: {
+    width: 200,
+    height: 130,
+  },
+  carouselBadge: {
+    position: 'absolute',
+    top: spacing.sm,
+    left: spacing.sm,
   },
   carouselInfo: {
-    padding: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.sm,
+    backgroundColor: colors.neutral.surface,
+  },
+  carouselRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  carouselText: {
+    flex: 1,
+    marginRight: spacing.xs,
   },
   listContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.neutral.surface,
-    borderRadius: radius.sm,
-    padding: spacing.sm,
-    overflow: 'hidden',
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+    gap: spacing.sm,
   },
   listInfo: {
     flex: 1,
-    paddingLeft: spacing.sm,
+    minHeight: 85,
     justifyContent: 'center',
   },
   secondaryText: {
     color: colors.text.secondary,
+    marginTop: spacing.xs,
   },
 });

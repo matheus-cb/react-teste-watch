@@ -2,13 +2,15 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { HomeScreen } from '../screens/HomeScreen';
 import { colors } from '../design-system/tokens';
+import { ENV } from '../config/env';
 
-export type TabName = 'Football' | 'NBA' | 'F1';
+export type TabName = 'Football' | 'NBA' | 'F1' | 'MockAll';
 
 export type TabParamList = {
   Football: { page: 1 };
   NBA: { page: 2 };
   F1: { page: 3 };
+  MockAll: { page: 4 };
 };
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -37,6 +39,13 @@ export function TabNavigator() {
         component={HomeScreen}
         initialParams={{ page: 3 }}
       />
+      {ENV.useMock && (
+        <Tab.Screen
+          name="MockAll"
+          component={HomeScreen}
+          initialParams={{ page: 4 }}
+        />
+      )}
     </Tab.Navigator>
   );
 }

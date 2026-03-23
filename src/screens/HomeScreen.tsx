@@ -11,7 +11,7 @@ import { resolveComponent } from '../sdui/registry';
 import { BannerShelf, CarouselShelf, ListShelf, EmptyShelf } from '../components/organisms';
 import { HomeTemplate } from '../templates/HomeTemplate';
 import { Text, Skeleton } from '../design-system/components/atoms';
-import { colors, spacing, radius } from '../design-system/tokens';
+import { colors, spacing, radius, layout } from '../design-system/tokens';
 import { Shelf, ShelfItem, ShelfLayout, SportPage } from '../sdui/types';
 
 const DURATION_SLOW = 500;
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   loadingContent: {
-    padding: spacing.md,
+    padding: layout.screenPadding,
     gap: spacing.md,
   },
   centerContainer: {

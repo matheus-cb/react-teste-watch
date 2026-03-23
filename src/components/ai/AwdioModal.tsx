@@ -4,7 +4,7 @@ import {
   TouchableWithoutFeedback, Linking, StyleSheet,
 } from 'react-native';
 import { Text, Icon } from '../../design-system/components/atoms';
-import { colors, spacing, radius, typography } from '../../design-system/tokens';
+import { colors, spacing, radius, typography, layout } from '../../design-system/tokens';
 
 const AWDIO_URL = 'https://awdio.com.br/';
 
@@ -61,15 +61,15 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.7)',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: layout.screenPadding,
   },
   card: {
-    backgroundColor: colors.neutral.surface,
+    backgroundColor: '#222222',
     borderRadius: radius.lg,
     padding: spacing.lg,
     width: '100%',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: 'rgba(255,255,255,0.12)',
   },
   titleRow: {
     flexDirection: 'row',
@@ -93,13 +93,13 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: spacing.sm,
     borderRadius: radius.md,
-    backgroundColor: 'transparent',
+    backgroundColor: colors.text.primary,
     borderWidth: 1,
-    borderColor: colors.text.primary,
+    borderColor: colors.brand.primary,
     alignItems: 'center',
   },
   cancelText: {
-    color: colors.text.primary,
+    color: colors.brand.primary,
   },
   confirmButton: {
     flex: 1,

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Shelf } from '../../sdui/types';
 import { Text, Icon } from '../../design-system/components/atoms';
-import { colors, spacing, radius } from '../../design-system/tokens';
+import { colors, spacing, radius, layout } from '../../design-system/tokens';
 
 interface EmptyShelfProps {
   shelf: Shelf;
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.neutral.surface,
     borderRadius: radius.lg,
-    marginHorizontal: spacing.md,
+    marginHorizontal: layout.screenPadding,
     marginVertical: spacing.sm,
   },
   shelfTitle: {

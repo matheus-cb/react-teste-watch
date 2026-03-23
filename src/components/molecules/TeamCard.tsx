@@ -3,7 +3,7 @@ import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { CardProps } from '../../sdui/types';
-import { Text, Image, Icon } from '../../design-system/components/atoms';
+import { Text, Image, Icon, MoreButton } from '../../design-system/components/atoms';
 import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
@@ -38,9 +38,10 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
     <View style={styles.carouselContainer}>
       <Image
         source={item.image_url}
-        width={80}
-        height={80}
-        style={styles.circularImageLarge}
+        width={152}
+        height={152}
+        contentFit="contain"
+        style={styles.carouselImage}
       />
       <Text variant="body-bold" style={styles.carouselTitle} numberOfLines={2}>
         {item.title}
@@ -50,6 +51,9 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
           {item.subtitle}
         </Text>
       ) : null}
+      <View style={styles.carouselDots}>
+        <MoreButton />
+      </View>
     </View>
   );
 }
@@ -59,15 +63,16 @@ function ListContent({ item }: Pick<CardProps, 'item'>) {
     <View style={styles.listContainer}>
       <Image
         source={item.image_url}
-        width={44}
-        height={44}
-        style={styles.circularImageSmall}
+        width={100}
+        height={100}
         contentFit="contain"
+        style={styles.listImage}
       />
       <View style={styles.listInfo}>
         <Text variant="body-bold" style={styles.listTitle}>{item.title}</Text>
         <Text variant="caption" style={styles.listSubtitle}>{item.subtitle}</Text>
       </View>
+      <MoreButton />
     </View>
   );
 }
@@ -143,36 +148,42 @@ const styles = StyleSheet.create({
     color: colors.text.primary,
   },
   carouselContainer: {
-    width: 100,
+    width: 168,
     alignItems: 'center',
     marginRight: spacing.sm,
   },
-  circularImageLarge: {
-    borderRadius: 40,
+  carouselImage: {
+    borderRadius: 76,
     backgroundColor: colors.neutral.surface,
+    marginBottom: spacing.xs,
   },
   carouselTitle: {
     textAlign: 'center',
-    marginTop: spacing.xs,
   },
   carouselSubtitle: {
     color: colors.text.secondary,
     textAlign: 'center',
   },
+  carouselDots: {
+    alignItems: 'center',
+    marginTop: spacing.xs,
+  },
   listContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingVertical: spacing.md,
+    gap: spacing.md,
   },
-  circularImageSmall: {
-    borderRadius: 22,
+  listImage: {
+    borderRadius: 50,
+    backgroundColor: colors.neutral.surface,
   },
   listInfo: {
     flex: 1,
-    paddingLeft: spacing.sm,
   },
-  listTitle: {},
+  listTitle: {
+    marginBottom: spacing.xs,
+  },
   listSubtitle: {
     color: colors.text.secondary,
   },

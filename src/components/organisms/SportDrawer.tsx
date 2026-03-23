@@ -4,11 +4,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, Icon } from '../../design-system/components/atoms';
 import { AwdioModal } from '../ai/AwdioModal';
 import { colors, spacing } from '../../design-system/tokens';
+import { ENV } from '../../config/env';
 
 const DURATION_NORMAL = 350;
 const DRAWER_WIDTH = 280;
 
-type TabName = 'Football' | 'NBA' | 'F1';
+type TabName = 'Football' | 'NBA' | 'F1' | 'MockAll';
 
 interface SportDrawerProps {
   visible: boolean;
@@ -17,13 +18,17 @@ interface SportDrawerProps {
   onClose: () => void;
 }
 
-type IconVariantName = 'soccer' | 'basketball' | 'f1';
+type IconVariantName = 'soccer' | 'basketball' | 'f1' | 'trophy';
 
-const TABS: { name: TabName; icon: IconVariantName; label: string }[] = [
+const BASE_TABS: { name: TabName; icon: IconVariantName; label: string }[] = [
   { name: 'Football', icon: 'soccer', label: 'Futebol' },
   { name: 'NBA', icon: 'basketball', label: 'NBA' },
   { name: 'F1', icon: 'f1', label: 'F\u00F3rmula 1' },
 ];
+
+const TABS = ENV.useMock
+  ? [...BASE_TABS, { name: 'MockAll' as TabName, icon: 'trophy' as IconVariantName, label: 'Todos os Componentes' }]
+  : BASE_TABS;
 
 export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportDrawerProps) {
   const [awdioVisible, setAwdioVisible] = useState(false);
@@ -168,8 +173,8 @@ const styles = StyleSheet.create({
     borderLeftColor: 'transparent',
   },
   tabItemActive: {
-    backgroundColor: 'rgba(0,73,200,0.15)',
-    borderLeftColor: colors.brand.accent,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderLeftColor: 'rgba(255,255,255,0.4)',
   },
   tabTextActive: {
     color: colors.text.primary,

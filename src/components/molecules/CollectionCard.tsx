@@ -2,7 +2,7 @@ import React from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
-import { Text, Image, Icon } from '../../design-system/components/atoms';
+import { Text, Image, Icon, MoreButton } from '../../design-system/components/atoms';
 import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
@@ -35,15 +35,22 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
 function CarouselContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.carouselContainer}>
-      <Image source={item.image_url} width={160} height={240} />
-      <LinearGradient
-        colors={['transparent', colors.neutral.bg]}
-        style={styles.carouselGradient}
+      <Image
+        source={item.image_url}
+        width={253}
+        height={330}
+        contentFit="contain"
+        style={styles.carouselImage}
       />
-      <View style={styles.carouselTitleOverlay}>
-        <Text variant="body-bold" style={styles.carouselTitle} numberOfLines={2}>
+      <View style={styles.carouselFooter}>
+        <Text
+          variant="body-bold"
+          style={styles.carouselFooterTitle}
+          numberOfLines={2}
+        >
           {item.title}
         </Text>
+        <MoreButton />
       </View>
     </View>
   );
@@ -52,13 +59,23 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
 function ListContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.listContainer}>
-      <Image source={item.image_url} width={100} height={70} borderRadius={radius.sm} contentFit="contain" />
+      <Image
+        source={item.image_url}
+        width={110}
+        height={110}
+        borderRadius={radius.md}
+        contentFit="cover"
+        style={styles.listImage}
+      />
       <View style={styles.listInfo}>
-        <Text variant="body-bold" style={styles.listTitle}>{item.title}</Text>
+        <Text variant="body-bold" style={styles.listTitle}>
+          {item.title}
+        </Text>
         <Text variant="caption" style={styles.listSubtitle} numberOfLines={2}>
           {item.subtitle}
         </Text>
       </View>
+      <MoreButton />
     </View>
   );
 }
@@ -134,39 +151,46 @@ const styles = StyleSheet.create({
     color: colors.text.primary,
   },
   carouselContainer: {
-    width: 160,
+    width: 253,
     borderRadius: radius.md,
     overflow: 'hidden',
-    backgroundColor: colors.neutral.surface,
     marginRight: spacing.sm,
+    backgroundColor: colors.neutral.surface,
   },
-  carouselGradient: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: '40%',
+  carouselImage: {
+    width: 253,
+    height: 330,
   },
-  carouselTitleOverlay: {
-    position: 'absolute',
-    bottom: spacing.sm,
-    left: spacing.sm,
-    right: spacing.sm,
+  carouselFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.sm,
+    backgroundColor: colors.neutral.surface,
+    minHeight: 56,
   },
-  carouselTitle: {
+  carouselFooterTitle: {
+    flex: 1,
+    marginRight: spacing.xs,
     color: colors.text.primary,
   },
   listContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
+    paddingVertical: spacing.md,
+    gap: spacing.md,
+  },
+  listImage: {
+    backgroundColor: colors.neutral.surface,
   },
   listInfo: {
     flex: 1,
-    paddingLeft: spacing.sm,
   },
-  listTitle: {},
+  listTitle: {
+    marginBottom: spacing.xs,
+    color: colors.text.primary,
+  },
   listSubtitle: {
     color: colors.text.secondary,
   },

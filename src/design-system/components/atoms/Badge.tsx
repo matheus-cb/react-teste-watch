@@ -18,7 +18,7 @@ export function Badge({ label, variant }: BadgeProps) {
         backgroundColor: isLive ? colors.brand.accent : colors.neutral.surface,
         paddingHorizontal: spacing.sm,
         paddingVertical: spacing.xs,
-        borderRadius: radius.sm,
+        borderRadius: radius.md,
         alignSelf: 'flex-start',
       }}
     >

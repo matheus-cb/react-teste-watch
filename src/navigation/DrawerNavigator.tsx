@@ -5,6 +5,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { AppBar, SportDrawer } from '../components/organisms';
 import { TabNavigator, TabParamList, TabName } from './TabNavigator';
 import { colors } from '../design-system/tokens';
+import { ENV } from '../config/env';
 
 const WatchBrasilTheme = {
   ...DarkTheme,
@@ -23,12 +24,14 @@ const TAB_TITLES: Record<TabName, string> = {
   Football: 'Futebol',
   NBA: 'NBA',
   F1: 'F\u00F3rmula 1',
+  MockAll: 'Mock',
 };
 
-const SPORT_ICONS: Record<TabName, 'football-sport' | 'basketball-sport' | 'f1-sport'> = {
+const SPORT_ICONS: Record<TabName, 'football-sport' | 'basketball-sport' | 'f1-sport' | 'trophy'> = {
   Football: 'football-sport',
   NBA: 'basketball-sport',
   F1: 'f1-sport',
+  MockAll: 'trophy',
 };
 
 function DrawerContent() {

@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Text, Icon } from '../../design-system/components/atoms';
-import { colors, spacing } from '../../design-system/tokens';
+import { colors, spacing, layout } from '../../design-system/tokens';
 
-type SportIconVariant = 'football-sport' | 'basketball-sport' | 'f1-sport';
+type SportIconVariant = 'football-sport' | 'basketball-sport' | 'f1-sport' | 'trophy';
 
 interface AppBarProps {
   title: string;
@@ -37,10 +37,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.neutral.surface,
     borderBottomWidth: 1,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: layout.screenPadding,
   },
   sideColumn: {
-    width: 56,
+    width: 24,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -56,6 +56,5 @@ const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     color: colors.text.primary,
-    fontWeight: 'bold'
   },
 });

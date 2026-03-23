@@ -2,7 +2,7 @@ import React from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
-import { Text, Image, Icon } from '../../design-system/components/atoms';
+import { Text, Image, Icon, MoreButton } from '../../design-system/components/atoms';
 import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
@@ -35,12 +35,25 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
 function CarouselContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.carouselContainer}>
-      <Image source={item.image_url} width={240} height={120} contentFit="contain" />
-      <View style={styles.carouselInfo}>
-        <Text variant="caption" style={styles.carouselDate}>{item.subtitle}</Text>
-        <Text variant="body-bold" style={styles.carouselTitle} numberOfLines={2}>
-          {item.title}
-        </Text>
+      <Image
+        source={item.image_url}
+        width={240}
+        height={120}
+        contentFit="cover"
+        style={styles.carouselImage}
+      />
+      <View style={styles.carouselContent}>
+        <View style={styles.carouselInfo}>
+          <Text variant="caption" style={styles.carouselDate}>
+            {item.subtitle}
+          </Text>
+          <Text variant="body-bold" style={styles.carouselTitle} numberOfLines={2}>
+            {item.title}
+          </Text>
+        </View>
+        <View style={styles.carouselActions}>
+          <MoreButton />
+        </View>
       </View>
     </View>
   );
@@ -49,12 +62,26 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
 function ListContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.listContainer}>
-      <Image source={item.image_url} width={100} height={70} borderRadius={radius.sm} contentFit="contain" />
-      <View style={styles.listInfo}>
-        <Text variant="caption" style={styles.listDate}>{item.subtitle}</Text>
-        <Text variant="body-bold" style={styles.listTitle} numberOfLines={2}>
-          {item.title}
-        </Text>
+      <Image
+        source={item.image_url}
+        width={151}
+        height={85}
+        borderRadius={radius.md}
+        contentFit="cover"
+        style={styles.listImage}
+      />
+      <View style={styles.listContent}>
+        <View style={styles.listInfo}>
+          <Text variant="caption" style={styles.listDate}>
+            {item.subtitle}
+          </Text>
+          <Text variant="body-bold" style={styles.listTitle} numberOfLines={2}>
+            {item.title}
+          </Text>
+        </View>
+        <View style={styles.listActions}>
+          <MoreButton />
+        </View>
       </View>
     </View>
   );
@@ -135,28 +162,57 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     overflow: 'hidden',
     marginRight: spacing.sm,
+    backgroundColor: colors.neutral.surface,
+  },
+  carouselImage: {
+    width: 240,
+    height: 120,
+  },
+  carouselContent: {
+    flexDirection: 'column',
+    paddingHorizontal: spacing.sm,
+    paddingTop: spacing.xs,
+    paddingBottom: spacing.sm,
   },
   carouselInfo: {
-    paddingHorizontal: spacing.sm,
-    paddingVertical: spacing.xs,
-    backgroundColor: colors.neutral.surface,
+    flex: 1,
   },
   carouselDate: {
     color: colors.text.secondary,
+    marginBottom: spacing.xs,
   },
-  carouselTitle: {},
+  carouselTitle: {
+    color: colors.text.primary,
+  },
+  carouselActions: {
+    alignSelf: 'flex-start',
+    marginTop: spacing.xs,
+  },
   listContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: spacing.md,
+    alignItems: 'flex-start',
     paddingVertical: spacing.sm,
+    gap: spacing.sm,
+  },
+  listImage: {},
+  listContent: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    minHeight: 85,
   },
   listInfo: {
     flex: 1,
-    paddingLeft: spacing.sm,
   },
   listDate: {
     color: colors.text.secondary,
+    marginBottom: spacing.xs,
   },
-  listTitle: {},
+  listTitle: {
+    color: colors.text.primary,
+  },
+  listActions: {
+    alignSelf: 'flex-start',
+    marginTop: spacing.xs,
+  },
 });

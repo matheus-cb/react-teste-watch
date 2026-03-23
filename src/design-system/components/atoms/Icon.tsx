@@ -14,7 +14,8 @@ type IconVariant =
   | 'trophy'
   | 'football-sport'
   | 'basketball-sport'
-  | 'f1-sport';
+  | 'f1-sport'
+  | 'more';
 
 interface IconProps {
   variant: IconVariant;
@@ -35,6 +36,7 @@ const ICON_MAP: Record<IconVariant, React.ComponentProps<typeof Ionicons>['name'
   'football-sport': 'football-outline',
   'basketball-sport': 'basketball-outline',
   'f1-sport': 'speedometer-outline',
+  more: 'ellipsis-horizontal',
 };
 
 export function Icon({ variant, size = 24, color = colors.text.primary }: IconProps) {
