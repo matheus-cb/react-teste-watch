@@ -7,7 +7,7 @@
 
 > Plataforma de streaming esportivo com arquitetura **Server-Driven UI** em React Native + Expo.
 
-**Candidato:** Matheus Maia
+**Candidato:** Matheus Caitano Batista
 **Stack:** React Native 0.83 · Expo SDK 55 · TypeScript (strict) · React Query · Axios · React Navigation
 
 ---
