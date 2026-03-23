@@ -34,8 +34,9 @@ yarn-error.*
 .env
 .env*.local
 
-# claude
-.claude/
+# claude (keep agents/ tracked)
+.claude/*
+!.claude/agents/
 
 # testing
 coverage/
