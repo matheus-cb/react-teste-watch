@@ -2,8 +2,8 @@ import React from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
-import { Text, Image, Badge } from '../../design-system/components/atoms';
-import { colors, spacing, radius, typography } from '../../design-system/tokens';
+import { Text, Image, Badge, Icon } from '../../design-system/components/atoms';
+import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
   const isLive = item.subtitle?.toLowerCase().includes('live') ?? false;
@@ -23,11 +23,11 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
       />
       <View style={styles.bannerOverlay}>
         {isLive && <Badge label="LIVE NOW" variant="live" />}
-        <Text variant="heading-lg" style={styles.bannerTitle}>
+        <Text variant="heading-xl" style={styles.bannerTitle}>
           {item.title}
         </Text>
         <TouchableOpacity style={styles.bannerButton}>
-          <Text variant="body-md" style={styles.buttonText}>{'▶'}</Text>
+          <Icon variant="play" size={16} color={colors.text.primary} />
           <Text variant="body-md" style={styles.buttonText}>Watch Now</Text>
         </TouchableOpacity>
       </View>
@@ -38,9 +38,9 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
 function CarouselContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.carouselContainer}>
-      <Image source={item.image_url} width={160} height={120} />
+      <Image source={item.image_url} width={160} height={150} />
       <View style={styles.carouselInfo}>
-        <Text variant="body-md">{item.title}</Text>
+        <Text variant="body-bold">{item.title}</Text>
         <Text variant="caption" style={styles.secondaryText}>{item.subtitle}</Text>
       </View>
     </View>
@@ -52,7 +52,7 @@ function ListContent({ item }: Pick<CardProps, 'item'>) {
     <View style={styles.listContainer}>
       <Image source={item.image_url} width={80} height={60} borderRadius={radius.sm} />
       <View style={styles.listInfo}>
-        <Text variant="body-md">{item.title}</Text>
+        <Text variant="body-bold">{item.title}</Text>
         <Text variant="caption" style={styles.secondaryText}>{item.subtitle}</Text>
       </View>
     </View>
@@ -104,23 +104,31 @@ const styles = StyleSheet.create({
   },
   bannerOverlay: {
     position: 'absolute',
-    bottom: spacing.md,
+    bottom: spacing.lg,
     left: spacing.md,
     right: spacing.md,
+    alignItems: 'center',
+    gap: spacing.lg,
   },
   bannerTitle: {
-    ...typography.heading.xl,
+    color: colors.text.primary,
+    textAlign: 'center',
+    fontWeight: 'bold',
   },
   bannerButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
     backgroundColor: colors.brand.primary,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.lg,
     borderRadius: radius.md,
+    paddingVertical: 6,
+    paddingHorizontal: 32,
+    height: 46,
+    maxWidth: 171,
+    width: '100%',
+    justifyContent: 'center',
+    gap: spacing.sm,
     marginTop: spacing.sm,
-    gap: spacing.xs,
   },
   buttonText: {
     color: colors.text.primary,

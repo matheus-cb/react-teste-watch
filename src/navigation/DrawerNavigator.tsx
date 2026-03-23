@@ -1,15 +1,34 @@
 import React, { useState, useRef } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native';
+import { NavigationContainer, DarkTheme, NavigationContainerRef } from '@react-navigation/native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppBar, SportDrawer } from '../components/organisms';
 import { TabNavigator, TabParamList, TabName } from './TabNavigator';
 import { colors } from '../design-system/tokens';
 
+const WatchBrasilTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    background: '#000000',
+    card: '#0C0C0C',
+    border: '#0C0C0C',
+    primary: '#0049C8',
+    text: '#FAFAFA',
+    notification: '#C5023C',
+  },
+};
+
 const TAB_TITLES: Record<TabName, string> = {
   Football: 'Futebol',
   NBA: 'NBA',
   F1: 'F\u00F3rmula 1',
+};
+
+const SPORT_ICONS: Record<TabName, 'football-sport' | 'basketball-sport' | 'f1-sport'> = {
+  Football: 'football-sport',
+  NBA: 'basketball-sport',
+  F1: 'f1-sport',
 };
 
 function DrawerContent() {
@@ -29,9 +48,10 @@ function DrawerContent() {
       <AppBar
         title={TAB_TITLES[activeTab]}
         onMenuPress={() => setDrawerVisible(true)}
+        sportIcon={SPORT_ICONS[activeTab]}
       />
       <View style={styles.content}>
-        <NavigationContainer ref={navigationRef}>
+        <NavigationContainer theme={WatchBrasilTheme} ref={navigationRef}>
           <TabNavigator />
         </NavigationContainer>
       </View>

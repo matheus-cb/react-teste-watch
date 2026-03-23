@@ -18,8 +18,8 @@ interface ShelfContainerProps {
   renderItem: (item: ShelfItem) => React.ReactNode;
 }
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-const BANNER_HEIGHT = SCREEN_HEIGHT * 0.55;
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const BANNER_HEIGHT = 546;
 
 function PaginationDots({ count, currentIndex }: { count: number; currentIndex: number }) {
   const dotOpacities = useRef(
@@ -44,8 +44,9 @@ function PaginationDots({ count, currentIndex }: { count: number; currentIndex: 
           style={[
             styles.dot,
             {
-              backgroundColor: colors.brand.accent,
+              backgroundColor: colors.text.primary,
               opacity,
+              width: index === currentIndex ? 20 : 8,
             },
           ]}
         />
@@ -67,7 +68,7 @@ export function BannerShelf({ shelf, renderItem }: ShelfContainerProps) {
         scrollRef.current?.scrollTo({ x: next * SCREEN_WIDTH, animated: true });
         return next;
       });
-    }, 5000);
+    }, 7000);
     return () => clearInterval(interval);
   }, [itemCount]);
 
@@ -121,7 +122,6 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   dot: {
-    width: 8,
     height: 8,
     borderRadius: 4,
   },

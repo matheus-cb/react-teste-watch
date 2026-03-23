@@ -1,24 +1,23 @@
 export const colors = {
-  brand: { primary: '#1A3C5C', accent: '#E63946' },
-  neutral: { bg: '#000000', surface: '#0D1117' },
-  text: { primary: '#FFFFFF', secondary: '#8B949E' },
+  brand: { primary: '#0049C8', accent: '#C5023C' },
+  neutral: { bg: '#000000', surface: '#0C0C0C' },
+  text: { primary: '#FAFAFA', secondary: '#8B949E' },
 };
 
 export const spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 };
 
 export const typography = {
   heading: {
-    lg: { fontWeight: '700' as const, fontSize: 20 },
-    xl: { fontWeight: '700' as const, fontSize: 22 },
+    xl: { fontFamily: 'Oswald-Light', fontSize: 32, lineHeight: 29, letterSpacing: 0 },
+    lg: { fontFamily: 'Oswald-Light', fontSize: 24, lineHeight: 28, letterSpacing: 0 },
+    md: { fontFamily: 'Oswald-Medium', fontSize: 18, lineHeight: 24, letterSpacing: 0 },
   },
   body: {
-    md: {
-      fontWeight: '400' as const,
-      fontSize: 14,
-      lineHeight: 22,
-    },
+    md: { fontFamily: 'Oswald-Regular', fontSize: 14, lineHeight: 20, letterSpacing: 0 },
+    bold: { fontFamily: 'Oswald-Bold', fontSize: 16, lineHeight: 22, letterSpacing: 0 },
   },
-  caption: { fontWeight: '400' as const, fontSize: 12 },
+  caption: { fontFamily: 'Oswald-Regular', fontSize: 12, lineHeight: 16, letterSpacing: 0.5 },
+  label: { fontFamily: 'Oswald-Medium', fontSize: 11, lineHeight: 14, letterSpacing: 1, textTransform: 'uppercase' as const },
 };
 
-export const radius = { sm: 4, md: 8, lg: 16 };
+export const radius = { sm: 2, md: 4, lg: 8 };

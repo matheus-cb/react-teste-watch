@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Shelf } from '../../sdui/types';
-import { Text } from '../../design-system/components/atoms';
-import { colors, spacing } from '../../design-system/tokens';
+import { Text, Icon } from '../../design-system/components/atoms';
+import { colors, spacing, radius } from '../../design-system/tokens';
 
 interface EmptyShelfProps {
   shelf: Shelf;
@@ -11,9 +11,17 @@ interface EmptyShelfProps {
 export function EmptyShelf({ shelf }: EmptyShelfProps) {
   return (
     <View style={styles.container}>
-      <Text variant="heading-lg">{shelf.title}</Text>
-      <Text variant="body-md" style={styles.message}>
-        Coming Soon
+      <Text variant="label" style={styles.shelfTitle}>
+        {shelf.title}
+      </Text>
+      <View style={styles.iconWrapper}>
+        <Icon variant="trophy" size={40} color={colors.text.secondary} />
+      </View>
+      <Text variant="body-bold" style={styles.mainText}>
+        Em breve
+      </Text>
+      <Text variant="caption" style={styles.subText}>
+        Novos conteúdos chegando em breve
       </Text>
     </View>
   );
@@ -21,12 +29,25 @@ export function EmptyShelf({ shelf }: EmptyShelfProps) {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.neutral.bg,
     paddingVertical: spacing.xl,
     alignItems: 'center',
+    backgroundColor: colors.neutral.surface,
+    borderRadius: radius.lg,
+    marginHorizontal: spacing.md,
+    marginVertical: spacing.sm,
   },
-  message: {
+  shelfTitle: {
     color: colors.text.secondary,
-    marginTop: spacing.sm,
+    marginBottom: spacing.md,
+  },
+  iconWrapper: {
+    marginBottom: spacing.sm,
+  },
+  mainText: {
+    color: colors.text.primary,
+  },
+  subText: {
+    color: colors.text.secondary,
+    marginTop: spacing.xs,
   },
 });

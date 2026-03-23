@@ -25,8 +25,10 @@ export function Badge({ label, variant }: BadgeProps) {
       <RNText
         style={{
           color: colors.text.primary,
-          fontSize: typography.caption.fontSize,
-          fontWeight: typography.caption.fontWeight,
+          fontFamily: typography.label.fontFamily,
+          fontSize: typography.label.fontSize,
+          lineHeight: typography.label.lineHeight,
+          letterSpacing: typography.label.letterSpacing,
           textTransform: isLive ? 'uppercase' : 'none',
         }}
       >

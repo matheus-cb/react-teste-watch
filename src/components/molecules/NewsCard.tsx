@@ -2,8 +2,8 @@ import React from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { CardProps } from '../../sdui/types';
-import { Text, Image } from '../../design-system/components/atoms';
-import { colors, spacing, radius, typography } from '../../design-system/tokens';
+import { Text, Image, Icon } from '../../design-system/components/atoms';
+import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
   return (
@@ -20,11 +20,11 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
         style={styles.bannerGradient}
       />
       <View style={styles.bannerOverlay}>
-        <Text variant="heading-lg" style={styles.bannerTitle}>
+        <Text variant="heading-xl" style={styles.bannerTitle}>
           {item.title}
         </Text>
         <TouchableOpacity style={styles.bannerButton}>
-          <Text variant="body-md" style={styles.buttonText}>{'▶'}</Text>
+          <Icon variant="play" size={16} color={colors.text.primary} />
           <Text variant="body-md" style={styles.buttonText}>Ler mais</Text>
         </TouchableOpacity>
       </View>
@@ -35,10 +35,10 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
 function CarouselContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.carouselContainer}>
-      <Image source={item.image_url} width={240} height={130} />
+      <Image source={item.image_url} width={240} height={120} contentFit="contain" />
       <View style={styles.carouselInfo}>
         <Text variant="caption" style={styles.carouselDate}>{item.subtitle}</Text>
-        <Text variant="body-md" style={styles.carouselTitle} numberOfLines={2}>
+        <Text variant="body-bold" style={styles.carouselTitle} numberOfLines={2}>
           {item.title}
         </Text>
       </View>
@@ -49,10 +49,10 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
 function ListContent({ item }: Pick<CardProps, 'item'>) {
   return (
     <View style={styles.listContainer}>
-      <Image source={item.image_url} width={100} height={70} borderRadius={radius.sm} />
+      <Image source={item.image_url} width={100} height={70} borderRadius={radius.sm} contentFit="contain" />
       <View style={styles.listInfo}>
         <Text variant="caption" style={styles.listDate}>{item.subtitle}</Text>
-        <Text variant="body-md" style={styles.listTitle} numberOfLines={2}>
+        <Text variant="body-bold" style={styles.listTitle} numberOfLines={2}>
           {item.title}
         </Text>
       </View>
@@ -105,23 +105,27 @@ const styles = StyleSheet.create({
   },
   bannerOverlay: {
     position: 'absolute',
-    bottom: spacing.md,
+    bottom: spacing.lg,
     left: spacing.md,
     right: spacing.md,
+    alignItems: 'center',
   },
   bannerTitle: {
-    ...typography.heading.xl,
+    color: colors.text.primary,
+    textAlign: 'center',
   },
   bannerButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
     backgroundColor: colors.brand.primary,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.lg,
     borderRadius: radius.md,
-    marginTop: spacing.sm,
+    paddingVertical: 6,
+    paddingHorizontal: 32,
+    height: 46,
+    justifyContent: 'center',
     gap: spacing.xs,
+    marginTop: spacing.sm,
   },
   buttonText: {
     color: colors.text.primary,
@@ -140,9 +144,7 @@ const styles = StyleSheet.create({
   carouselDate: {
     color: colors.text.secondary,
   },
-  carouselTitle: {
-    fontWeight: '700',
-  },
+  carouselTitle: {},
   listContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -156,7 +158,5 @@ const styles = StyleSheet.create({
   listDate: {
     color: colors.text.secondary,
   },
-  listTitle: {
-    fontWeight: '700',
-  },
+  listTitle: {},
 });

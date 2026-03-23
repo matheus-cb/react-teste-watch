@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   },
   title: {
     textTransform: 'uppercase',
-    letterSpacing: 1.5,
+    color: colors.text.primary,
   },
   subtitle: {
     color: colors.text.secondary,

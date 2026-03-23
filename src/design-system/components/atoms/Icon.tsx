@@ -1,8 +1,20 @@
 import React from 'react';
-import { Text as RNText, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../tokens';
 
-type IconVariant = 'hamburger' | 'close' | 'basketball' | 'soccer' | 'f1';
+type IconVariant =
+  | 'hamburger'
+  | 'close'
+  | 'soccer'
+  | 'basketball'
+  | 'f1'
+  | 'play'
+  | 'chevron-right'
+  | 'headphones'
+  | 'trophy'
+  | 'football-sport'
+  | 'basketball-sport'
+  | 'f1-sport';
 
 interface IconProps {
   variant: IconVariant;
@@ -10,24 +22,23 @@ interface IconProps {
   color?: string;
 }
 
-const ICON_MAP: Record<IconVariant, string> = {
-  hamburger: '\u2630',
-  close: '\u2715',
-  soccer: '\u26BD',
-  basketball: '\uD83C\uDFC0',
-  f1: '\uD83C\uDFCE\uFE0F',
+const ICON_MAP: Record<IconVariant, React.ComponentProps<typeof Ionicons>['name']> = {
+  hamburger: 'menu',
+  close: 'close',
+  soccer: 'football',
+  basketball: 'basketball',
+  f1: 'speedometer',
+  play: 'play',
+  'chevron-right': 'chevron-forward',
+  headphones: 'headset',
+  trophy: 'trophy',
+  'football-sport': 'football-outline',
+  'basketball-sport': 'basketball-outline',
+  'f1-sport': 'speedometer-outline',
 };
 
 export function Icon({ variant, size = 24, color = colors.text.primary }: IconProps) {
-  return (
-    <RNText style={[styles.icon, { fontSize: size, color }]}>
-      {ICON_MAP[variant]}
-    </RNText>
-  );
+  const iconName = ICON_MAP[variant];
+  if (!iconName) return null;
+  return <Ionicons name={iconName} size={size} color={color} />;
 }
-
-const styles = StyleSheet.create({
-  icon: {
-    textAlign: 'center',
-  },
-});

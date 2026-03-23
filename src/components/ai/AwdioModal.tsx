@@ -3,7 +3,7 @@ import {
   Modal, View, TouchableOpacity,
   TouchableWithoutFeedback, Linking, StyleSheet,
 } from 'react-native';
-import { Text } from '../../design-system/components/atoms';
+import { Text, Icon } from '../../design-system/components/atoms';
 import { colors, spacing, radius, typography } from '../../design-system/tokens';
 
 const AWDIO_URL = 'https://awdio.com.br/';
@@ -32,18 +32,19 @@ export function AwdioModal({ visible, onClose }: AwdioModalProps) {
         <View style={styles.overlay}>
           <TouchableWithoutFeedback>
             <View style={styles.card}>
-              <Text variant="heading-lg" style={styles.title}>
-                {'\uD83C\uDFA7'} Ouvir no Awdio
-              </Text>
+              <View style={styles.titleRow}>
+                <Icon variant="headphones" size={20} color={colors.text.primary} />
+                <Text variant="heading-md" style={styles.title}>Ouvir no Awdio</Text>
+              </View>
               <Text variant="body-md" style={styles.message}>
                 Você será redirecionado para o site da Awdio. Deseja continuar?
               </Text>
               <View style={styles.actions}>
                 <TouchableOpacity style={styles.cancelButton} onPress={onClose}>
-                  <Text variant="body-md" style={styles.cancelText}>Cancelar</Text>
+                  <Text variant="body-bold" style={styles.cancelText}>Cancelar</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.confirmButton} onPress={handleConfirm}>
-                  <Text variant="body-md" style={styles.confirmText}>Continuar</Text>
+                  <Text variant="body-bold" style={styles.confirmText}>Continuar</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -67,9 +68,16 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     padding: spacing.lg,
     width: '100%',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.1)',
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    marginBottom: spacing.sm,
   },
   title: {
-    marginBottom: spacing.sm,
     color: colors.text.primary,
   },
   message: {
@@ -85,12 +93,13 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: spacing.sm,
     borderRadius: radius.md,
+    backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: colors.neutral.bg,
+    borderColor: colors.text.primary,
     alignItems: 'center',
   },
   cancelText: {
-    color: colors.text.secondary,
+    color: colors.text.primary,
   },
   confirmButton: {
     flex: 1,
@@ -101,6 +110,5 @@ const styles = StyleSheet.create({
   },
   confirmText: {
     color: colors.text.primary,
-    fontWeight: '700',
   },
 });

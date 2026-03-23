@@ -1,6 +1,7 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { HomeScreen } from '../screens/HomeScreen';
+import { colors } from '../design-system/tokens';
 
 export type TabName = 'Football' | 'NBA' | 'F1';
 
@@ -18,6 +19,7 @@ export function TabNavigator() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: { display: 'none' },
+        sceneStyle: { backgroundColor: colors.neutral.bg },
       }}
     >
       <Tab.Screen

@@ -3,8 +3,8 @@ import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { CardProps } from '../../sdui/types';
-import { Text, Image } from '../../design-system/components/atoms';
-import { colors, spacing, radius, typography } from '../../design-system/tokens';
+import { Text, Image, Icon } from '../../design-system/components/atoms';
+import { colors, spacing, radius } from '../../design-system/tokens';
 
 function BannerContent({ item }: Pick<CardProps, 'item'>) {
   return (
@@ -21,11 +21,11 @@ function BannerContent({ item }: Pick<CardProps, 'item'>) {
         style={styles.bannerGradient}
       />
       <View style={styles.bannerOverlay}>
-        <Text variant="heading-lg" style={styles.bannerTitle}>
+        <Text variant="heading-xl" style={styles.bannerTitle}>
           {item.title}
         </Text>
         <TouchableOpacity style={styles.bannerButton}>
-          <Text variant="body-md" style={styles.buttonText}>{'▶'}</Text>
+          <Icon variant="play" size={16} color={colors.text.primary} />
           <Text variant="body-md" style={styles.buttonText}>Ver perfil</Text>
         </TouchableOpacity>
       </View>
@@ -42,7 +42,7 @@ function CarouselContent({ item }: Pick<CardProps, 'item'>) {
         height={80}
         style={styles.circularImageLarge}
       />
-      <Text variant="caption" style={styles.carouselTitle} numberOfLines={2}>
+      <Text variant="body-bold" style={styles.carouselTitle} numberOfLines={2}>
         {item.title}
       </Text>
       {item.subtitle ? (
@@ -62,9 +62,10 @@ function ListContent({ item }: Pick<CardProps, 'item'>) {
         width={44}
         height={44}
         style={styles.circularImageSmall}
+        contentFit="contain"
       />
       <View style={styles.listInfo}>
-        <Text variant="body-md" style={styles.listTitle}>{item.title}</Text>
+        <Text variant="body-bold" style={styles.listTitle}>{item.title}</Text>
         <Text variant="caption" style={styles.listSubtitle}>{item.subtitle}</Text>
       </View>
     </View>
@@ -116,23 +117,27 @@ const styles = StyleSheet.create({
   },
   bannerOverlay: {
     position: 'absolute',
-    bottom: spacing.md,
+    bottom: spacing.lg,
     left: spacing.md,
     right: spacing.md,
+    alignItems: 'center',
   },
   bannerTitle: {
-    ...typography.heading.xl,
+    color: colors.text.primary,
+    textAlign: 'center',
   },
   bannerButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
     backgroundColor: colors.brand.primary,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.lg,
     borderRadius: radius.md,
-    marginTop: spacing.sm,
+    paddingVertical: 6,
+    paddingHorizontal: 32,
+    height: 46,
+    justifyContent: 'center',
     gap: spacing.xs,
+    marginTop: spacing.sm,
   },
   buttonText: {
     color: colors.text.primary,
@@ -167,9 +172,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingLeft: spacing.sm,
   },
-  listTitle: {
-    fontWeight: '700',
-  },
+  listTitle: {},
   listSubtitle: {
     color: colors.text.secondary,
   },

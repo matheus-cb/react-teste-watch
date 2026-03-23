@@ -17,10 +17,12 @@ interface SportDrawerProps {
   onClose: () => void;
 }
 
-const TABS: { name: TabName; emoji: string; label: string }[] = [
-  { name: 'Football', emoji: '\u26BD', label: 'Futebol' },
-  { name: 'NBA', emoji: '\uD83C\uDFC0', label: 'NBA' },
-  { name: 'F1', emoji: '\uD83C\uDFCE\uFE0F', label: 'F\u00F3rmula 1' },
+type IconVariantName = 'soccer' | 'basketball' | 'f1';
+
+const TABS: { name: TabName; icon: IconVariantName; label: string }[] = [
+  { name: 'Football', icon: 'soccer', label: 'Futebol' },
+  { name: 'NBA', icon: 'basketball', label: 'NBA' },
+  { name: 'F1', icon: 'f1', label: 'F\u00F3rmula 1' },
 ];
 
 export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportDrawerProps) {
@@ -94,7 +96,7 @@ export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportD
                     ]}
                     onPress={() => handleSelect(tab.name)}
                   >
-                    <Text variant="body-md" style={styles.tabEmoji}>{tab.emoji}</Text>
+                    <Icon variant={tab.icon} size={18} color={isActive ? colors.text.primary : colors.text.secondary} />
                     <Text
                       variant="body-md"
                       style={isActive ? styles.tabTextActive : styles.tabTextInactive}
@@ -109,9 +111,8 @@ export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportD
                 style={styles.awdioButton}
                 onPress={() => setAwdioVisible(true)}
               >
-                <Text variant="body-md" style={styles.awdioText}>
-                  {'\uD83C\uDFA7'}  Ouvir no Awdio
-                </Text>
+                <Icon variant="headphones" size={18} color={colors.text.secondary} />
+                <Text variant="body-md" style={styles.awdioText}>Ouvir no Awdio</Text>
               </TouchableOpacity>
             </Animated.View>
           </TouchableWithoutFeedback>
@@ -129,7 +130,7 @@ export function SportDrawer({ visible, activeTab, onSelectTab, onClose }: SportD
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: 'rgba(0,0,0,0.75)',
     flexDirection: 'row',
   },
   drawer: {
@@ -147,6 +148,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     flex: 1,
+    color: colors.text.primary,
   },
   closeButton: {
     padding: spacing.xs,
@@ -159,23 +161,21 @@ const styles = StyleSheet.create({
   tabItem: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: spacing.sm,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
     borderLeftWidth: 3,
     borderLeftColor: 'transparent',
   },
   tabItemActive: {
-    backgroundColor: 'rgba(26,60,92,0.2)',
+    backgroundColor: 'rgba(0,73,200,0.15)',
     borderLeftColor: colors.brand.accent,
   },
-  tabEmoji: {
-    marginRight: spacing.sm,
-  },
   tabTextActive: {
-    color: colors.brand.accent,
+    color: colors.text.primary,
   },
   tabTextInactive: {
-    color: colors.text.primary,
+    color: colors.text.secondary,
   },
   awdioDivider: {
     height: 1,
@@ -184,6 +184,9 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.lg,
   },
   awdioButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
   },

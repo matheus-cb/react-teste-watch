@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image as ExpoImage, ImageStyle } from 'expo-image';
+import { Image as ExpoImage, ImageStyle, ImageContentFit } from 'expo-image';
 import { View, DimensionValue, ViewStyle } from 'react-native';
 import { colors } from '../../tokens';
 
@@ -9,9 +9,17 @@ interface ImageAtomProps {
   height: DimensionValue;
   borderRadius?: number;
   style?: ImageStyle;
+  contentFit?: ImageContentFit;
 }
 
-export function Image({ source, width, height, borderRadius = 0, style }: ImageAtomProps) {
+export function Image({
+  source,
+  width,
+  height,
+  borderRadius = 0,
+  style,
+  contentFit = 'cover',
+}: ImageAtomProps) {
   if (!source) {
     return (
       <View
@@ -35,7 +43,7 @@ export function Image({ source, width, height, borderRadius = 0, style }: ImageA
         { width, height, borderRadius, backgroundColor: colors.neutral.surface },
         style,
       ]}
-      contentFit="cover"
+      contentFit={contentFit}
     />
   );
 }
